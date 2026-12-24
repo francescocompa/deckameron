@@ -3,7 +3,7 @@
 // that is how a device with an old version gets the new one: the new files are all fetched first,
 // then they replace the old ones together. tools/shard stamps too; tools/verify checks.
 /* stamp */
-const VERSION = '224de0ff46b2';
+const VERSION = '4cef9e1b752a';
 const FILES = [
   'app/app.js',
   'app/appearance.js',
