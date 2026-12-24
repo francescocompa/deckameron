@@ -1,0 +1,45 @@
+/* The card: full colour, theme and context at the top, the gist at the foot. */
+/* The colour of a card's theme, for the card, its place in the Saved list, its tile in Your feed and
+   the small cards of the first loading. */
+.card, .saved-card, .col, .ml i { --tone: var(--c); }
+.card {
+  position: absolute; left: 50%; top: var(--top); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
+  color: var(--k); border-radius: 20px; transform-origin: 50% 70%; will-change: transform; isolation: isolate;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y;
+}
+/* Dark mode takes the colours down a tenth. */
+@supports (color: oklch(from red calc(l * 0.9) c h)) { :root[data-look=dark] :is(.card, .saved-card, .col, .ml i) { --tone: oklch(from var(--c) calc(l * 0.9) c h); } }
+/* two shadows: one where the card touches the pile, one that appears as it lifts. The second is wide
+   and soft, so it is a small picture the page stretches (app/surface.js), in this colour, standing
+   64px out around the card. */
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; box-shadow: 0 1px 2px rgb(var(--shadow) / calc(.16 * var(--sa))), 0 3px 8px rgb(var(--shadow) / calc(.10 * var(--sa))); opacity: var(--sh, 1); }
+.cast { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); pointer-events: none; z-index: -1; color: rgb(var(--shadow) / calc(.34 * var(--sa))); opacity: var(--lift, 0); }
+.in { position: absolute; inset: 0; border-radius: inherit; background: var(--tone); overflow: hidden; isolation: isolate; }
+/* A black picture, drawn by app/surface.js. */
+.shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: var(--dim, 0); pointer-events: none; z-index: 2; will-change: opacity; }
+:is(.isopen, .away) .shade { display: none; }
+
+.theme, .topic, .gist { margin: 0; }
+/* As wide as on the closed card, always: a width that follows the card as it grows is drawn again at every size. */
+.tags { position: absolute; left: var(--pad); width: calc(var(--w) - var(--pad) - 76px); top: calc(var(--padt) + var(--lower, 0px)); font-size: 14px; line-height: 18px; }
+.theme { font-weight: 650; }
+.topic { font-weight: 450; }
+
+.rd { position: absolute; left: 0; right: 0; top: calc(var(--head) + var(--lower, 0px)); bottom: 0; overflow: hidden; contain: paint; outline: none; }
+.ct { width: fit-content; padding: 12px var(--pad) 0; }
+/* Layers only where something moves (D-079): on every card they cost three full-size layers each. The
+   wide shadow makes a card's layer a third larger, so only a card that can lift has one. A live card
+   keeps its layers for good: a part that joins or leaves one as a move ends is drawn again, and blinks.
+   That goes for all its words: the theme and topic blinked on his phone when a card closed. */
+.card:not(.live) .cast { display: none; }
+.card.live .cast { will-change: opacity; }
+:is(.card.live, .card.isopen) :is(.ct, .tags, .bm, .pkb) { will-change: transform; }
+.gist { width: calc(var(--w) - 2 * var(--pad)); font: 400 23px/1.24 var(--gist-font); letter-spacing: -.008em; text-wrap: pretty; }
+.wide:not(.short) .gist { font-size: 30px; }
+@media (max-width: 800px) { .short .gist { font-size: 20px; } }      /* a small phone held sideways: a narrow card and no height */
+
+/* the ribbon: an outline at rest, longer and filled once saved, always hanging from the top edge */
+.bm { position: absolute; top: var(--lower, 0px); right: 0; width: 72px; height: 72px; padding: 0; margin: 0; border: 0; background: none; color: inherit; cursor: pointer; z-index: 3; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.rib { position: absolute; top: 0; right: calc(var(--pad) + 1px); width: 24px; height: 64px; overflow: visible; }
+.rib path { fill: color-mix(in srgb, currentColor calc(var(--v, 0) * 100%), transparent); stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.app .bm:focus-visible { outline-offset: -8px; border-radius: 18px; }

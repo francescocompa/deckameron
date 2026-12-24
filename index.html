@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<script src="app/appearance.js"></script>
+<title>Deckameron</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<style>
+/* The first loading (D-069). It is drawn before any of the app's code runs; app/boot.js deals the
+   cards out of it. Nothing shows if the cards are there within a third of a second. It waits for
+   the two small stylesheets above and no other; the rest stand after its markup. */
+html, body { margin: 0; overflow: hidden; background: var(--bg); }
+.boot { position: fixed; left: 0; top: 0; width: 100%; height: 100dvh; overflow: hidden; color: var(--fg); visibility: hidden; animation: boot-show 0s .333s forwards; -webkit-font-smoothing: antialiased; }
+.boot ~ .app { background: transparent; }
+.boot .nm { position: absolute; left: 50%; top: 41%; margin: 0; font: 400 19px/1 var(--gist-font); letter-spacing: -.01em; white-space: nowrap; transform: translate(-50%, -50%) scale(1.9); }
+.boot .bslow { position: absolute; left: 0; right: 0; top: calc(41% + 32px); margin: 0; font: 400 15px/19px var(--ui); text-align: center; animation: boot-fade .6s 4s both; }
+.boot .ml { position: absolute; left: 50%; top: calc(41% + 82px); width: 62px; height: 84px; margin-left: -31px; }
+.boot .ml i { position: absolute; inset: 0; border-radius: 9px; background: var(--tone, var(--c)); box-shadow: 0 1px 2px rgb(var(--shadow) / .2), 0 2px 6px rgb(var(--shadow) / .14); }
+.boot .ml i:nth-child(1) { transform: rotate(-1deg); } .boot .ml i:nth-child(2) { transform: rotate(1.4deg); } .boot .ml i:nth-child(3) { transform: rotate(-1.8deg); } .boot .ml i:nth-child(4) { transform: rotate(2deg); }
+@media (min-width: 701px) {
+  .boot .nm { top: calc(41% + 3px); transform: translate(-50%, -50%) scale(2.4); }
+  .boot .bslow { top: calc(41% + 40px); }
+  .boot .ml { top: calc(41% + 98px); }
+}
+/* One card after another is thrown to the side and tucked in at the back, with no pause. */
+@keyframes ml-flow-0 { 0% { transform: translate(0px, 0px) rotate(-1deg) scale(1); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 5.435% { transform: translate(-7px, 3px) rotate(-7deg) scale(0.97); z-index: 4; animation-timing-function: cubic-bezier(.22,.6,.3,1); } 14.402% { transform: translate(94px, -13px) rotate(17deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.304% { transform: translate(96px, -13px) rotate(18deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.332% { transform: translate(96px, -13px) rotate(18deg) scale(1.14); z-index: 1; animation-timing-function: cubic-bezier(.5,0,.8,.65); } 24.185% { transform: translate(-5px, 10.6px) rotate(-6.5deg) scale(0.86); z-index: 1; animation-timing-function: cubic-bezier(.3,1.9,.5,1); } 31.25% { transform: translate(1px, 9.6px) rotate(-2.5deg) scale(1); z-index: 1; animation-timing-function: linear; } 33.152% { transform: translate(1px, 9.6px) rotate(-2.5deg) scale(1); z-index: 1; animation-timing-function: cubic-bezier(.3,0,.3,1); } 41.304% { transform: translate(-1.5px, 4px) rotate(-2.5deg) scale(1.015); z-index: 1; animation-timing-function: linear; } 41.332% { transform: translate(-1.5px, 4px) rotate(-2.5deg) scale(1.015); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 49.457% { transform: translate(-1.5px, 6.4px) rotate(-2.5deg) scale(1); z-index: 2; animation-timing-function: linear; } 58.152% { transform: translate(-1.5px, 6.4px) rotate(-2.5deg) scale(1); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 66.304% { transform: translate(1.5px, 0.8px) rotate(-2.5deg) scale(1.015); z-index: 2; animation-timing-function: linear; } 66.332% { transform: translate(1.5px, 0.8px) rotate(-2.5deg) scale(1.015); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 74.457% { transform: translate(1.5px, 3.2px) rotate(-2.5deg) scale(1); z-index: 3; animation-timing-function: linear; } 83.152% { transform: translate(1.5px, 3.2px) rotate(-2.5deg) scale(1); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 91.304% { transform: translate(0px, -2.4px) rotate(-1deg) scale(1.015); z-index: 3; animation-timing-function: linear; } 91.332% { transform: translate(0px, -2.4px) rotate(-1deg) scale(1.015); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 99.457% { transform: translate(0px, 0px) rotate(-1deg) scale(1); z-index: 4; animation-timing-function: linear; } 100% { transform: translate(0px, 0px) rotate(-1deg) scale(1); z-index: 4; animation-timing-function: linear; } }
+@keyframes ml-flow-1 { 0% { transform: translate(0px, 0px) rotate(1.4deg) scale(1); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 5.435% { transform: translate(7px, 3px) rotate(7deg) scale(0.97); z-index: 4; animation-timing-function: cubic-bezier(.22,.6,.3,1); } 14.402% { transform: translate(-94px, -13px) rotate(-17deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.304% { transform: translate(-96px, -13px) rotate(-18deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.332% { transform: translate(-96px, -13px) rotate(-18deg) scale(1.14); z-index: 1; animation-timing-function: cubic-bezier(.5,0,.8,.65); } 24.185% { transform: translate(5px, 10.6px) rotate(7.5deg) scale(0.86); z-index: 1; animation-timing-function: cubic-bezier(.3,1.9,.5,1); } 31.25% { transform: translate(1px, 9.6px) rotate(3.5deg) scale(1); z-index: 1; animation-timing-function: linear; } 33.152% { transform: translate(1px, 9.6px) rotate(3.5deg) scale(1); z-index: 1; animation-timing-function: cubic-bezier(.3,0,.3,1); } 41.304% { transform: translate(-1.5px, 4px) rotate(3.5deg) scale(1.015); z-index: 1; animation-timing-function: linear; } 41.332% { transform: translate(-1.5px, 4px) rotate(3.5deg) scale(1.015); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 49.457% { transform: translate(-1.5px, 6.4px) rotate(3.5deg) scale(1); z-index: 2; animation-timing-function: linear; } 58.152% { transform: translate(-1.5px, 6.4px) rotate(3.5deg) scale(1); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 66.304% { transform: translate(1.5px, 0.8px) rotate(3.5deg) scale(1.015); z-index: 2; animation-timing-function: linear; } 66.332% { transform: translate(1.5px, 0.8px) rotate(3.5deg) scale(1.015); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 74.457% { transform: translate(1.5px, 3.2px) rotate(3.5deg) scale(1); z-index: 3; animation-timing-function: linear; } 83.152% { transform: translate(1.5px, 3.2px) rotate(3.5deg) scale(1); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 91.304% { transform: translate(0px, -2.4px) rotate(1.4deg) scale(1.015); z-index: 3; animation-timing-function: linear; } 91.332% { transform: translate(0px, -2.4px) rotate(1.4deg) scale(1.015); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 99.457% { transform: translate(0px, 0px) rotate(1.4deg) scale(1); z-index: 4; animation-timing-function: linear; } 100% { transform: translate(0px, 0px) rotate(1.4deg) scale(1); z-index: 4; animation-timing-function: linear; } }
+@keyframes ml-flow-2 { 0% { transform: translate(0px, 0px) rotate(-1.8deg) scale(1); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 5.435% { transform: translate(-7px, 3px) rotate(-7deg) scale(0.97); z-index: 4; animation-timing-function: cubic-bezier(.22,.6,.3,1); } 14.402% { transform: translate(94px, -13px) rotate(17deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.304% { transform: translate(96px, -13px) rotate(18deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.332% { transform: translate(96px, -13px) rotate(18deg) scale(1.14); z-index: 1; animation-timing-function: cubic-bezier(.5,0,.8,.65); } 24.185% { transform: translate(-5px, 10.6px) rotate(-8.5deg) scale(0.86); z-index: 1; animation-timing-function: cubic-bezier(.3,1.9,.5,1); } 31.25% { transform: translate(1px, 9.6px) rotate(-4.5deg) scale(1); z-index: 1; animation-timing-function: linear; } 33.152% { transform: translate(1px, 9.6px) rotate(-4.5deg) scale(1); z-index: 1; animation-timing-function: cubic-bezier(.3,0,.3,1); } 41.304% { transform: translate(-1.5px, 4px) rotate(-4.5deg) scale(1.015); z-index: 1; animation-timing-function: linear; } 41.332% { transform: translate(-1.5px, 4px) rotate(-4.5deg) scale(1.015); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 49.457% { transform: translate(-1.5px, 6.4px) rotate(-4.5deg) scale(1); z-index: 2; animation-timing-function: linear; } 58.152% { transform: translate(-1.5px, 6.4px) rotate(-4.5deg) scale(1); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 66.304% { transform: translate(1.5px, 0.8px) rotate(-4.5deg) scale(1.015); z-index: 2; animation-timing-function: linear; } 66.332% { transform: translate(1.5px, 0.8px) rotate(-4.5deg) scale(1.015); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 74.457% { transform: translate(1.5px, 3.2px) rotate(-4.5deg) scale(1); z-index: 3; animation-timing-function: linear; } 83.152% { transform: translate(1.5px, 3.2px) rotate(-4.5deg) scale(1); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 91.304% { transform: translate(0px, -2.4px) rotate(-1.8deg) scale(1.015); z-index: 3; animation-timing-function: linear; } 91.332% { transform: translate(0px, -2.4px) rotate(-1.8deg) scale(1.015); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 99.457% { transform: translate(0px, 0px) rotate(-1.8deg) scale(1); z-index: 4; animation-timing-function: linear; } 100% { transform: translate(0px, 0px) rotate(-1.8deg) scale(1); z-index: 4; animation-timing-function: linear; } }
+@keyframes ml-flow-3 { 0% { transform: translate(0px, 0px) rotate(2deg) scale(1); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 5.435% { transform: translate(7px, 3px) rotate(7deg) scale(0.97); z-index: 4; animation-timing-function: cubic-bezier(.22,.6,.3,1); } 14.402% { transform: translate(-94px, -13px) rotate(-17deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.304% { transform: translate(-96px, -13px) rotate(-18deg) scale(1.14); z-index: 4; animation-timing-function: linear; } 16.332% { transform: translate(-96px, -13px) rotate(-18deg) scale(1.14); z-index: 1; animation-timing-function: cubic-bezier(.5,0,.8,.65); } 24.185% { transform: translate(5px, 10.6px) rotate(9deg) scale(0.86); z-index: 1; animation-timing-function: cubic-bezier(.3,1.9,.5,1); } 31.25% { transform: translate(1px, 9.6px) rotate(5deg) scale(1); z-index: 1; animation-timing-function: linear; } 33.152% { transform: translate(1px, 9.6px) rotate(5deg) scale(1); z-index: 1; animation-timing-function: cubic-bezier(.3,0,.3,1); } 41.304% { transform: translate(-1.5px, 4px) rotate(5deg) scale(1.015); z-index: 1; animation-timing-function: linear; } 41.332% { transform: translate(-1.5px, 4px) rotate(5deg) scale(1.015); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 49.457% { transform: translate(-1.5px, 6.4px) rotate(5deg) scale(1); z-index: 2; animation-timing-function: linear; } 58.152% { transform: translate(-1.5px, 6.4px) rotate(5deg) scale(1); z-index: 2; animation-timing-function: cubic-bezier(.3,0,.3,1); } 66.304% { transform: translate(1.5px, 0.8px) rotate(5deg) scale(1.015); z-index: 2; animation-timing-function: linear; } 66.332% { transform: translate(1.5px, 0.8px) rotate(5deg) scale(1.015); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 74.457% { transform: translate(1.5px, 3.2px) rotate(5deg) scale(1); z-index: 3; animation-timing-function: linear; } 83.152% { transform: translate(1.5px, 3.2px) rotate(5deg) scale(1); z-index: 3; animation-timing-function: cubic-bezier(.3,0,.3,1); } 91.304% { transform: translate(0px, -2.4px) rotate(2deg) scale(1.015); z-index: 3; animation-timing-function: linear; } 91.332% { transform: translate(0px, -2.4px) rotate(2deg) scale(1.015); z-index: 4; animation-timing-function: cubic-bezier(.3,0,.3,1); } 99.457% { transform: translate(0px, 0px) rotate(2deg) scale(1); z-index: 4; animation-timing-function: linear; } 100% { transform: translate(0px, 0px) rotate(2deg) scale(1); z-index: 4; animation-timing-function: linear; } }
+.boot .ml i:nth-child(1) { animation: ml-flow-0 1840ms linear -1840ms infinite; }
+.boot .ml i:nth-child(2) { animation: ml-flow-1 1840ms linear -1380ms infinite; }
+.boot .ml i:nth-child(3) { animation: ml-flow-2 1840ms linear -920ms infinite; }
+.boot .ml i:nth-child(4) { animation: ml-flow-3 1840ms linear -460ms infinite; }
+/* As the cards are dealt the small pile goes, behind them. In a deep dive the name goes with it. */
+.boot.dealt { visibility: visible; animation: none; }
+.boot.dealt .bslow { display: none; }
+.boot.dealt .ml, .boot.dealt .nm { opacity: 0; transition: opacity .2s .3s; }
+/* The deal: the deepest card first, and the rating row and the header's buttons come in with them. */
+.booting .deck > .card { translate: 0 110vh; transition: none; }
+.booting .row, .booting .hd .hb { opacity: 0; }
+.dealing, .dealing * { pointer-events: none !important; }
+.dealing .deck > .card { transition: translate .62s cubic-bezier(.25, 1.15, .4, 1); }
+.dealing .deck > .card:nth-of-type(1) { transition-delay: .42s; } .dealing .deck > .card:nth-of-type(2) { transition-delay: .3s; }
+.dealing .deck > .card:nth-of-type(3) { transition-delay: .18s; } .dealing .deck > .card:nth-of-type(4) { transition-delay: .08s; }
+.dealing .row { transition: opacity .4s .4s; }
+/* No cards and no connection: the name goes to its place and the words stand like an ending. */
+.boot.failed { visibility: visible; animation: none; }
+.boot.failed .bslow, .boot.failed .ml { display: none; }
+.boot.failed .nm { left: calc(19px + env(safe-area-inset-left, 0px)); top: calc(27px + env(safe-area-inset-top, 0px)); transform: translateY(-50%); }
+@media (min-width: 701px) { .boot.failed .nm { left: calc(28px + env(safe-area-inset-left, 0px)); top: calc(30px + env(safe-area-inset-top, 0px)); transform: translateY(-50%); } }
+div.noconn { position: fixed; color: var(--fg); font-family: var(--ui); -webkit-font-smoothing: antialiased; }
+@keyframes boot-show { to { visibility: visible; } }
+@keyframes boot-fade { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .boot .ml i { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="boot">
+  <h1 class="nm">Deckameron</h1>
+  <p class="bslow" role="status">Getting the cards</p>
+  <div class="ml" aria-hidden="true"><i class="t-places"></i><i class="t-history"></i><i class="t-space"></i><i class="t-daily"></i></div>
+</div>
+<main id="app" class="app"></main>
+<div class="noconn" role="status" hidden><p>The first cards need a connection. After that they are here offline too.</p><div class="acts"><button class="pill dk" type="button">Try again</button></div></div>
+<link rel="stylesheet" href="styles/card.css">
+<link rel="stylesheet" href="styles/surface.css">
+<link rel="stylesheet" href="styles/pile.css">
+<link rel="stylesheet" href="styles/read.css">
+<link rel="stylesheet" href="styles/controls.css">
+<link rel="stylesheet" href="styles/header.css">
+<link rel="stylesheet" href="styles/drawer.css">
+<link rel="stylesheet" href="styles/saved.css">
+<link rel="stylesheet" href="styles/feed.css">
+<link rel="stylesheet" href="styles/stop.css">
+<link rel="stylesheet" href="styles/packs.css">
+<link rel="stylesheet" href="styles/report.css">
+<script>
+// No cards to show: says so, and runs `again` on Try again. It is here, not in the app's code,
+// which may be what did not arrive.
+function noCards(again) {
+  const boot = document.querySelector('.boot'), box = document.querySelector('.noconn');
+  boot.classList.add('failed');
+  box.hidden = false;
+  box.querySelector('button').onclick = () => again(() => { box.hidden = true; boot.classList.remove('failed'); });
+}
+</script>
+<script type="module" src="app/main.js" onerror="noCards(() => navigator.onLine && location.reload())"></script>
+</body>
+</html>

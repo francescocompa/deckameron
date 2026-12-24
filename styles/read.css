@@ -1,0 +1,39 @@
+/* The open card: the read, then its sources (D-034, D-035, D-036). */
+.more { display: none; }
+.isopen .more { display: block; }
+/* With a mouse, dragging an open card swipes it, so its text cannot be selected. */
+.card.isopen { cursor: grab; }
+.dragging .card { cursor: grabbing; }
+/* The foot of the read fades out. The fade grows with the card (--fade: 0 closed, 1 open): at full strength
+   it would lie over the gist of a card still small, which then came back all at once, and blinked. */
+.isopen .rd {
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-mask: linear-gradient(#0000, #000 12px, #000 calc(100% - (118px + env(safe-area-inset-bottom, 0px)) * var(--fade, 0)), #0000 calc(100% - (30px + env(safe-area-inset-bottom, 0px)) * var(--fade, 0)));
+  mask: linear-gradient(#0000, #000 12px, #000 calc(100% - (118px + env(safe-area-inset-bottom, 0px)) * var(--fade, 0)), #0000 calc(100% - (30px + env(safe-area-inset-bottom, 0px)) * var(--fade, 0)));
+}
+.isopen .rd::-webkit-scrollbar { display: none; }
+
+.txt, .src { width: var(--col); }
+.txt p { margin: 18px 0 0; font: 450 17px/1.53 var(--ui); text-wrap: pretty; hanging-punctuation: first; }
+.wide .txt p { font-size: 18px; line-height: 1.56; margin-top: 22px; }
+
+.src { margin: 56px 0 0; padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); font: 450 14.5px/1.35 var(--ui); }
+.src p, .src ul { margin: 0; padding: 0; list-style: none; }
+.src .sh { display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; margin: 0; padding: 0; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: 650 14.5px/1 var(--ui); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.src .sh span { font-weight: 450; opacity: .72; }
+.src .sh svg { width: 18px; height: 18px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.5; rotate: 90deg; transition: rotate .2s; }
+.src .sh[aria-expanded=true] svg { rotate: -90deg; }
+.src ul[hidden] { display: none; }
+.src li:first-child a { border-top: 0; }
+.src a { color: inherit; }
+.src li a { display: grid; grid-template-columns: 1fr 18px; column-gap: 14px; padding: 12px 0 13px; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); text-decoration: none; }
+.src li:last-child a { border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.src li b { font-weight: 600; font-size: 15.5px; overflow-wrap: anywhere; }
+.src li span { grid-row: 2; overflow-wrap: anywhere; }
+.src li svg { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); }
+@media (hover: hover) {
+  .src li a:hover svg { transform: translate(2px, -2px); }
+  .src li a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+}
+.src .cr { margin-top: 16px; font-size: 13.5px; }
+.src .cr a { text-underline-offset: 3px; white-space: nowrap; }

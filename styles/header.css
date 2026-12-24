@@ -1,0 +1,31 @@
+/* The header: the name, filters and menu (D-042). It is under every card (D-071), and only its buttons
+   take the pointer. */
+.hd { position: absolute; left: 0; right: 0; top: 0; height: calc(54px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) calc(9px + env(safe-area-inset-right, 0px)) 0 calc(19px + env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 2px; z-index: 1; pointer-events: none; will-change: opacity; }
+.wide .hd { height: calc(60px + env(safe-area-inset-top, 0px)); padding-right: calc(18px + env(safe-area-inset-right, 0px)); padding-left: calc(28px + env(safe-area-inset-left, 0px)); }
+.hd button { pointer-events: auto; }
+.nm { flex: 1; margin: 0; font: 400 19px/1 var(--gist-font); letter-spacing: -.01em; white-space: nowrap; }
+.flt b { display: none; }
+.flt.on b { display: grid; place-items: center; position: absolute; right: 1px; top: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--fg); color: var(--bg); font: 650 11.5px/1 var(--ui); box-shadow: 0 0 0 2px var(--bg); }
+.flt[aria-expanded=true] { background: color-mix(in oklab, var(--fg) 11%, var(--bg)); }
+
+/* The filter strip (D-043): its own row under the header on a phone, inside the header on the Mac.
+   It scrolls sideways and fades out at both ends. */
+.strip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; height: 54px; margin-left: -19px; padding: 0 16px 0 19px; pointer-events: auto; touch-action: pan-x pan-y; -webkit-mask: linear-gradient(90deg, #0000, #000 16px, #000 calc(100% - 21px), #0000 calc(100% - 1px)); mask: linear-gradient(90deg, #0000, #000 16px, #000 calc(100% - 21px), #0000 calc(100% - 1px)); animation: slip .3s cubic-bezier(.2, .8, .2, 1); }
+.strip[hidden] { display: none; }
+.strip::-webkit-scrollbar { display: none; }
+.app:not(.wide) .strip { position: absolute; left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); top: calc(48px + env(safe-area-inset-top, 0px)); height: 48px; margin: 0; padding: 0 19px; }
+/* On a phone the background is painted over the ends instead of a mask: some browsers leave the last
+   line of pixels out of a mask when the page is scaled. */
+.app:not(.wide) .strip { -webkit-mask: none; mask: none; }
+.app.stripped:not(.wide) .hd::after { content: ""; position: absolute; left: env(safe-area-inset-left, 0px); right: calc(env(safe-area-inset-right, 0px) - 2px); top: calc(48px + env(safe-area-inset-top, 0px)); height: 48px; background: linear-gradient(90deg, var(--bg), #0000 16px, #0000 calc(100% - 24px), var(--bg) calc(100% - 5px)); pointer-events: none; }
+.wide .strip { margin-left: 24px; }
+.wide .strip::before { content: ""; flex: 1; }          /* the tags stand by the buttons until they overflow */
+.wide.stripped .nm { flex: none; }
+.tag { flex: none; display: flex; align-items: center; gap: 5px; height: 36px; margin: 0; padding: 0 9px 0 14px; border: 0; border-radius: 18px; background: color-mix(in oklab, var(--fg) 9%, var(--bg)); color: inherit; font: 600 14px/1 var(--ui); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tag svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tag.col { background: var(--tone); color: var(--k); }
+.tag.yes { background: var(--fg); color: var(--bg); }
+.tag.no { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--fg) 55%, var(--bg)); }
+.tag.add { justify-content: center; width: 40px; padding: 0; }
+.strip .none { flex: none; margin-right: 6px; font-size: 15px; }
+@keyframes slip { from { transform: translateX(28px); opacity: 0; } }

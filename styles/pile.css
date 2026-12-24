@@ -1,0 +1,33 @@
+/* The page and the pile. */
+html, body { margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--bg); }
+.app {
+  position: relative; overflow: clip; width: 100%; height: 100vh; height: 100dvh;
+  background: var(--bg); color: var(--fg); font-family: var(--ui);
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+/* read by the layout: the parts of the screen a phone keeps for itself */
+.insets { position: absolute; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+
+.scr { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: none; scroll-snap-type: y mandatory; scrollbar-width: none; outline: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.scr::-webkit-scrollbar { display: none; }
+.scr.locked { overflow: hidden; }
+/* Clip, not hidden: what is hidden can still be scrolled by a focus or a scrollIntoView, which pushed the
+   open read up (the closed drawer waits below the app's foot). */
+.stage { position: sticky; top: 0; height: var(--H); margin-bottom: calc(var(--H) * -1); overflow: clip; }
+/* The cards lie over the header, which is under them in the stage (D-071). Empty space lets the pointer
+   through to it. With the filter strip open on a phone the pile steps back for it (D-043). */
+/* Stepping back would bring the cards scrolled away down into sight, so they go up by --back, in step
+   with the pile. Each has --gone: 0 in the pile, 1 once it has left. */
+@property --back { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.deck { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: 50% calc(54px + env(safe-area-inset-top, 0px)); transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), --back .38s cubic-bezier(.3, 1.25, .5, 1); }
+.deck > .card { pointer-events: auto; translate: 0 calc(var(--back) * var(--gone, 0) * -1); }
+.app.stripped:not(.wide) .deck { transform: translateY(42px) scale(.93); --back: 40px; }
+.app.stripped.short .deck { transform: translateY(36px) scale(.86); --back: 40px; }      /* the card lies as high as the strip there */
+/* What is covered is not drawn, or its layers would push what is on top out of a phone's memory
+   (D-079): the pile under the open sheet of a phone, and everything under a read that fills the screen. */
+.covered:not(.wide) :is(.deck, .row:not(.reading .row)), .readfull :is(.deck, .dr, .row:not(.reading .row)) { visibility: hidden; }
+/* The pile stops on a thin line at the top of each step, not on the step itself: on a phone held
+   sideways a step is taller than the window, and inside one of those a browser may stop anywhere. */
+.snap { height: var(--pitch); }
+.snap::before { content: ""; display: block; height: 1px; scroll-snap-align: start; }
+.tail { height: calc(var(--H) - var(--pitch)); }

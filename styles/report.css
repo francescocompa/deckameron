@@ -1,0 +1,50 @@
+/* "Report a problem" at the end of a read and its sheet (D-106). The sheet is the one that asks
+   "Remove from saved?" (styles/saved.css), over the whole app. */
+.rp { margin-top: 22px; }
+.rpl { height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 550 14.5px/1 var(--ui); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rpl[hidden] { display: none; }
+.src .rps { font: 550 14.5px/20px var(--ui); }
+.told { display: flex; align-items: center; gap: 12px; animation: told .3s cubic-bezier(.2, .8, .2, 1); }
+.src .told p { font: 550 14.5px/20px var(--ui); }
+.mark { flex: none; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.mark.sent circle { fill: currentColor; stroke: none; }
+.mark.sent path { stroke: var(--on, var(--tone, var(--pn))); stroke-width: 4.5; stroke-dasharray: 1; animation: tick .45s .12s cubic-bezier(.4, 0, .2, 1) backwards; }
+.mark.kept { opacity: .72; stroke-width: 3; }
+@keyframes told { from { opacity: 0; translate: 0 6px; } }
+@keyframes tick { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .told, .mark.sent path { animation: none; } }
+
+.ask.rpa { --pn: #fbfbfa; z-index: 80; justify-content: center; color: var(--fg); font-family: var(--ui); overscroll-behavior: contain; }
+:root[data-look=dark] .ask.rpa { --pn: #1c1e20; }
+.rpa.kbd { padding-bottom: calc(var(--kb) + 12px); }
+.rpa .askb { display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
+.rpa .askb div { display: block; }
+/* The rows give way when there is little room; the field and the buttons stay. */
+.rpa .askb .rpsc { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.rpa .askb p { margin-bottom: 0; }
+.rpa .askb .rpw { margin-top: 20px; }
+.rpa .rpw button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; margin: 0; padding: 0 2px; border: 0; border-top: 1px solid color-mix(in oklab, var(--fg) 16%, var(--pn)); background: none; color: inherit; font: 500 16px/20px var(--ui); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rpa .rpw button:last-child { border-bottom: 1px solid color-mix(in oklab, var(--fg) 16%, var(--pn)); }
+.rpa .rpw button:focus-visible { outline-offset: -2px; border-radius: 4px; }
+.rpa .rpw [aria-checked=true] { font-weight: 650; }
+.rpa .rpw svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+.rpa .rpw [aria-checked=true] svg { opacity: 1; }
+.rpa .askb .rpm { flex: none; margin-top: 12px; }
+.rpa .askb .rpm[hidden] { display: none; }
+.rpm textarea { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 14px; background: none; color: inherit; font: 450 16px/22px var(--ui); resize: none; }
+.rpm textarea::placeholder { color: inherit; opacity: .78; }
+.rpa .askb .rpk { display: block; margin: 9px 2px 0; font-size: 13.5px; line-height: 18px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.rpa .askb .rpk[hidden] { display: none; }
+/* The button that says what is sent (D-135): 44px to tap, and no taller than its line. The ideas page
+   uses it too (app/note.js). */
+.infw { white-space: nowrap; }
+.inf { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -11px -9px -11px -7px; padding: 0; vertical-align: bottom; border: 0; border-radius: 50%; background: none; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.inf svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.inf[aria-expanded=true] { color: var(--fg); }
+.inf[aria-expanded=true] circle { fill: currentColor; }
+.inf[aria-expanded=true] path { stroke: var(--pn); }
+.inf:focus-visible { outline-offset: -10px; }
+@media (hover: hover) { .inf:hover { color: var(--fg); } }
+.rpa .askb .rpb { display: flex; flex: none; gap: 8px; margin-top: 14px; }
+.rpa .pill:disabled { opacity: .4; cursor: default; }
+@media (min-width: 701px) { .ask.rpa { align-items: center; } .rpa .askb { width: 440px; } }

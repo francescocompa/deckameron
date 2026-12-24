@@ -1,0 +1,109 @@
+/* Your feed (D-040): a wall of theme tiles and one of tones, where a tile's height is its share of
+   the next cards (D-104); the topics the feed noticed; the sensitive subjects; and Reset. */
+.pg-feed { padding-top: 76px; }
+.wide .pg.pg-feed { padding-top: calc(76px + env(safe-area-inset-top, 0px)); padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+/* text fades out before it reaches the tabs */
+.dr:has(.pg-feed:not([hidden])) .dh { background: linear-gradient(var(--pn) 78%, transparent); }
+
+:where(.pg-feed, .tf) button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pg-feed h3, .pg-feed p, .pg-feed ul { margin: 0; padding: 0; list-style: none; }
+.pg-feed h3 { font-size: 17px; line-height: 22px; font-weight: 650; }
+.pg-feed em { font-style: normal; }
+.pg-feed section + section { margin-top: 34px; }
+.pg-feed section > ul { margin-top: 6px; }
+.pg-feed .hint, .pg-feed small { font-size: 14px; line-height: 19px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.pg-feed .hint + .wall { margin-top: 12px; }
+.pg-feed .sub { margin: 18px 0 8px; font-size: 14px; font-weight: 600; }
+
+/* the walls: two columns, every tile placed by app/your-feed.js */
+.wall { position: relative; transition: height .42s cubic-bezier(.3, 1.1, .5, 1); }
+.ti { position: absolute; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 9px; transition: left .42s cubic-bezier(.3, 1.15, .5, 1), top .42s cubic-bezier(.3, 1.15, .5, 1), width .42s cubic-bezier(.3, 1.15, .5, 1), height .42s cubic-bezier(.3, 1.15, .5, 1), background .3s, color .3s; }
+.pg-feed .ti { padding: 8px 10px; font-size: 13.5px; line-height: 15px; font-weight: 600; letter-spacing: -.01em; }
+.pg-feed .ti.flat { flex-direction: row; align-items: center; gap: 8px; padding-block: 0; }
+.ti.flat span { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .wall, .ti { transition: none; } }
+.pg-feed .ti.col { background: var(--tone); color: var(--k); }
+.pg-feed .ti.gr { background: color-mix(in oklab, var(--fg) 9%, var(--pn)); }
+.ti em { font-weight: 700; }
+/* a theme that another one on Only has pushed aside, and one on Never */
+.pg-feed .ti.v-never { background: none; color: var(--fg); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--fg) 45%, var(--pn)); }
+.pg-feed .ti.off { background: color-mix(in oklab, var(--c, var(--fg)) 12%, var(--pn)); color: color-mix(in oklab, var(--fg) 74%, var(--pn)); font-weight: 500; }
+.pg-feed .ti.off.v-never { background: none; }
+.pg-feed .ti.on { box-shadow: inset 0 0 0 3px var(--fg), inset 0 0 0 5px var(--pn); }
+.pg-feed .ti.off.on { box-shadow: inset 0 0 0 2px var(--fg); }
+.app .ti:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+
+/* the panel of a picked tile, at the foot of the drawer */
+.tf { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--pn); border-radius: 18px 18px 0 0; box-shadow: 0 -1px 0 color-mix(in oklab, var(--fg) 12%, var(--pn)), 0 -10px 30px rgb(var(--shadow) / calc(.14 * var(--sa))); transform: translateY(110%); visibility: hidden; transition: transform .3s cubic-bezier(.2, .82, .2, 1), visibility 0s .3s; }
+.tf.on { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .82, .2, 1); }
+.wide .tf { padding-inline: 24px calc(24px + env(safe-area-inset-right, 0px)); border-radius: 0; }
+.dr:has(.pg-feed[hidden]) .tf { display: none; }
+.tfh { display: flex; align-items: flex-start; justify-content: space-between; margin: 0 -8px 10px 2px; }
+.tfh p { margin: 0; }
+.tfh b { display: block; font-size: 17px; line-height: 22px; font-weight: 650; }
+.tfh small { font-size: 14px; line-height: 19px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.tfh .hb { margin-top: -5px; }
+@media (prefers-reduced-motion: reduce) { .tf, .tf.on { transition: none; } }
+
+/* the scale of a tile or under a topic, and the offer when another tile is on Only */
+.seg, .three { display: flex; margin: 0 0 12px; padding: 3px; border-radius: 13px; background: color-mix(in oklab, var(--fg) 8%, var(--pn)); animation: drop .22s cubic-bezier(.2, .8, .2, 1); }
+.tf .seg { margin: 0; animation: none; }
+.seg { touch-action: pan-y; }
+.seg button { user-select: none; -webkit-user-select: none; }
+:is(.pg-feed, .tf) .seg button, .pg-feed .three button { flex: 1; height: 40px; text-align: center; border-radius: 10px; font-size: 14px; font-weight: 550; }
+.tf .seg button { height: 44px; }
+:is(.pg-feed, .tf) .seg [aria-pressed=true], .pg-feed .three [aria-pressed=true] { background: var(--fg); color: var(--pn); }
+.tf .ofr p { margin: 0 2px 10px; font-size: 15px; line-height: 20px; }
+.ofr div { display: flex; gap: 8px; }
+.tf .ofr .pill { flex: 1; height: 44px; padding: 0 8px; text-align: center; background: color-mix(in oklab, var(--fg) 12%, var(--pn)); line-height: normal; }
+.tf .ofr .pill.dk { background: var(--fg); color: var(--pn); }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+
+/* topics it noticed */
+.ln + .ln, .sw li + li { border-top: 1px solid color-mix(in oklab, var(--fg) 11%, var(--pn)); }
+.pg-feed .lb { display: flex; width: 100%; min-height: 50px; align-items: center; gap: 10px; font-size: 16px; }
+.lb span { flex: 1; display: flex; flex-direction: column; padding: 5px 0; }
+.pg-feed .lb small { font-size: 13px; line-height: 16px; }
+.lb em { font-weight: 650; font-size: 15px; }
+.lb em.v-normal { font-weight: 450; color: color-mix(in oklab, var(--fg) 66%, var(--pn)); }
+.pg-feed .tx { height: 44px; padding: 0; font-size: 15px; font-weight: 600; }
+.pg-feed .tx:hover { background: none; }
+.pg-feed .again { margin-top: 4px; }
+
+/* sensitive subjects and the backup, folded at the foot */
+.pg-feed .fold { display: flex; width: 100%; align-items: center; min-height: 56px; border-block: 1px solid color-mix(in oklab, var(--fg) 14%, var(--pn)); }
+.fold span { flex: 1; display: flex; flex-direction: column; }
+.fold b { font-size: 17px; font-weight: 650; }
+.fold svg { width: 23px; height: 23px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transition: transform .2s; }
+.fold[aria-expanded=true] svg { transform: rotate(-90deg); }
+.pg-feed .sw button { display: flex; width: 100%; align-items: center; min-height: 48px; gap: 10px; font-size: 16px; }
+.sw span { flex: 1; }
+.sw em { font-size: 14px; font-weight: 550; }
+.sw i { position: relative; flex: none; width: 42px; height: 26px; border-radius: 13px; background: color-mix(in oklab, var(--fg) 30%, var(--pn)); transition: background .18s; }
+.sw i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--pn); transition: transform .18s; }
+.sw [aria-checked=true] i { background: var(--fg); }
+.sw [aria-checked=true] i::after { transform: translateX(16px); }
+
+/* Appearance (D-080): one row between Sensitive subjects and Backup, sharing a line with each */
+.pg-feed section.look { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; margin-top: -1px; border-block: 1px solid color-mix(in oklab, var(--fg) 14%, var(--pn)); }
+.look b { font-size: 17px; font-weight: 650; }
+.look .three { flex: none; margin: 0; animation: none; }
+.pg-feed .look .three button { min-width: 62px; height: 38px; padding: 0 6px; }
+/* the seen cards: the same row */
+.seen small { display: block; margin-top: 2px; font-size: 14px; line-height: 18px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.pg-feed .seen { padding: 10px 0; }
+.pg-feed .seen .pill { flex: none; height: 40px; padding: 0 16px; font-size: 14.5px; background: color-mix(in oklab, var(--fg) 10%, var(--pn)); }
+.pg-feed .seen .pill[hidden] { display: none; }
+/* the backup (D-068): the fold shares its line with the one above */
+.pg-feed section.bks { margin-top: 0; }
+.pg-feed .bks .fold { border-top: 0; }
+.bko { padding: 14px 0 4px; }
+.pg-feed .hint.new { color: var(--fg); font-weight: 550; animation: drop .22s cubic-bezier(.2, .8, .2, 1); }
+.pg-feed .hint.bad::before { content: "!"; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 7px; border-radius: 50%; background: var(--fg); color: var(--pn); font: 700 12px/1 var(--ui); }
+.pg-feed .hint + .hint.was { margin-top: 10px; }
+.pg-feed .hint .tx { height: auto; margin: -12px -6px; padding: 12px 6px; color: var(--fg); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.bkb { display: flex; gap: 8px; margin-top: 12px; }
+.pg-feed .bkb .pill { flex: 1; height: 46px; padding: 0 10px; text-align: center; background: color-mix(in oklab, var(--fg) 10%, var(--pn)); }
+
+.pg-feed .cred { margin-top: 30px; font-size: 13px; line-height: 18px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.cred a { color: inherit; }

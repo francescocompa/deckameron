@@ -1,0 +1,57 @@
+/* The surface of a card: grain in the colour (D-076, D-077), and a light that stays over the upper
+   left of the top card while the cards move through it. Only cards have it (D-081): the cards of the
+   pile, the open read and, without the light, the Saved strips. app/surface.js moves the light. */
+
+.card, .saved-card { --amt: .6; }           /* the strength; STRENGTH in app/surface.js */
+.card { --glow: var(--g); }
+/* The lit colour comes down a tenth in the dark, like the card. The grain is the same in both. */
+@supports (color: oklch(from red calc(l * 0.9) c h)) { :root[data-look=dark] .card { --glow: oklch(from var(--g) calc(l * .9) c h); } }
+
+/* The edge (D-127): a thin line, lighter along the top and left, slightly darker at the lower right,
+   each a tint of the card's own colour. It is painted with the card, so it takes no layer. The lit side
+   comes out of the colour the light brings out: next to the pool of light the card's own would not
+   show. --edge takes it away as a card grows to the whole screen. */
+.card, .saved-card { --lit: var(--g); --low: color-mix(in oklab, var(--tone) 88%, black); }
+@supports (color: oklch(from red calc(l * 0.9) c h)) {
+  .card, .saved-card { --lit: oklch(from var(--g) calc(l + (1 - l) * .27) c h); --low: oklch(from var(--tone) calc(l * .88) c h); }
+  :root[data-look=dark] :is(.card, .saved-card) { --lit: oklch(from var(--g) calc((l + (1 - l) * .27) * .92) c h); }
+}
+.in, .saved-card { --rim: inset 1px 1px color-mix(in srgb, var(--lit) calc(var(--edge, 1) * 100%), transparent), inset -1px -1px color-mix(in srgb, var(--low) calc(var(--edge, 1) * 100%), transparent); }
+.in { box-shadow: var(--rim); }
+
+/* Every grain has a lit and a shaded side. The still one is lit from below right; two layers over it
+   turn it round to the light, one across and one down. */
+.in > .still, .saved-card::before { pointer-events: none; opacity: calc(.34 * var(--amt)); }
+.in > .still { position: absolute; inset: 0; background-image: url(../grain/raised-x2.png), url(../grain/raised-y2.png); }
+.in > .still, .saved-card::before { background-size: 104px 104px; }
+.sf { position: absolute; left: 0; top: 0; display: none; pointer-events: none; }
+.live .sf { display: block; will-change: transform, opacity; }
+/* The turning grains are pictures app/surface.js draws, at their own sharpness and repeating every
+   104px, like the still one. On a phone, and on an open card, they are as large as the screen from
+   the start (the card cuts them), so a card that opens does not draw them again. */
+.sf.tex { width: 100%; height: 100%; opacity: 0; }     /* until the light says how much */
+.app:not(.wide) .sf.tex, .isopen .sf.tex { width: 100vw; height: 100vh; height: 100dvh; }
+.sf-glow { width: calc(var(--lr) * 2); height: calc(var(--lr) * 2); margin: calc(var(--lr) * -1) 0 0 calc(var(--lr) * -1); color: var(--glow); opacity: calc(.8 * var(--amt)); }
+
+/* Memory in the middle of a move (D-079). What these give up can hardly be seen:
+   - under the drawer, and while it moves (.under), the pile stands still and only the slivers of the
+     cards behind are in sight, so those give up their light and, on a phone, their words lose their
+     own layers;
+   - a card that was thrown has no shade to show, and once another is thrown after it, it is nearly
+     gone: it gives up its light. */
+.under .deck > .card[inert] .sf,
+.card.ghost .shade, .card.old .sf { visibility: hidden; }
+.under:not(.wide) .deck > .card[inert] .ct { will-change: auto; }     /* painted into the card */
+.card.old .cast { display: none; }                  /* nor its wide shadow */
+/* A phone held sideways has the side panel of a wide screen, with little memory to spare. */
+@media (max-height: 520px) { .under .deck > .card[inert] .ct { will-change: auto; } }
+
+/* The strips of Saved are cards too: the still grain, under their words. */
+.saved-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: url(../grain/raised-x.png), url(../grain/raised-y.png); }
+.saved-card > .wo { position: relative; }
+
+/* Reduced motion (D-077): no light at all, only the still grain, lit as on the strips. */
+@media (prefers-reduced-motion: reduce) {
+  .card .sf { display: none; }
+  .in > .still { background-image: url(../grain/raised-x.png), url(../grain/raised-y.png); }
+}

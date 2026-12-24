@@ -1,0 +1,67 @@
+/* Saved. A list that fits lies flat, every card whole (D-118). A longer one is cards overlapping like
+   in a wallet, the open one in one place while the list moves past it (D-041, D-103). */
+/* A long list is scrolled by the app under a finger (saved.js, D-128), so the browser's own scroll
+   is off there. For a wheel, a trackpad and keys it stops on a card, until a finger has been on it. */
+.pg-saved { overflow-anchor: none; }
+.pg-saved.short { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+.wal { position: relative; margin: 0; padding: 0; list-style: none; }
+.track > i { display: none; }
+.short .saved-card + .saved-card { margin-top: 8px; }
+.pg-saved.wheel { padding: 0; scroll-snap-type: y mandatory; touch-action: none; }
+.pg-saved.wheel.touched { scroll-snap-type: none; }
+.wheel .track { position: relative; }
+.wheel .track > i { display: block; position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+.wheel .wal { position: sticky; top: 0; overflow: clip; }
+.wheel .saved-card { position: absolute; left: 16px; right: 16px; top: 0; will-change: translate; }
+.wide .wheel .saved-card { left: 24px; right: calc(24px + env(safe-area-inset-right, 0px)); }
+.saved-card.hid { visibility: hidden; }
+/* The shadow is cut 10px out at each side. Spread as far as it goes, a card's layer is a touch wider
+   than a phone's screen, and Chrome holds it in tiles twice its size: 300 MB with 60 cards, not 105. */
+.saved-card { clip-path: inset(-18px -10px 0); }
+.saved-card { position: relative; height: 150px; border-radius: 18px; background: var(--tone); color: var(--k); touch-action: pan-y; transition: transform .26s cubic-bezier(.3, 1.2, .5, 1); user-select: none; -webkit-user-select: none; box-shadow: var(--rim), 0 -1px 2px rgb(var(--shadow) / calc(.14 * var(--sa))), 0 -5px 14px rgb(var(--shadow) / calc(.12 * var(--sa))); }
+.saved-card.drag { transition: none; }
+.saved-card.deep { box-shadow: var(--rim); }
+.wo { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; width: 100%; height: 100%; margin: 0; padding: 10px 20px 0 16px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wo > span, .wcopy > span { display: block; flex: none; max-width: 100%; }
+.wt { font-size: 13.5px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 34px; }
+.wt b { font-weight: 650; margin-right: 5px; }
+.wg { font: 400 17px/22px var(--gist-font); letter-spacing: -.005em; margin-top: 3px; padding-right: 34px; }
+/* The ribbon shows on an open card only: in a list that fits, on every one. In a long list it waits
+   until the card is all but open and then fades in once, so that nothing flickers on the way (D-139). */
+.wb { position: absolute; right: 0; top: 0; width: 52px; height: 56px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .1s, visibility 0s .1s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.saved-card.main .wb { opacity: 1; visibility: visible; transition: opacity .2s .1s; }
+.wb .rib { left: 14px; right: auto; width: 18px; height: 40px; overflow: hidden; }
+.wb .rib path { stroke-width: 1.5; }
+.app .wo:focus-visible { outline-offset: -6px; }
+.app .wb:focus-visible { outline-offset: -8px; border-radius: 14px; }
+
+/* where you are, while a long list moves */
+.cnt { position: absolute; z-index: 4; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); margin: 0; padding: 8px 15px; border-radius: 99px; background: var(--fg); color: var(--pn); font: 600 14px/18px var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.cnt.on { opacity: 1; }
+.dr:has(.pg-saved[hidden]) .cnt { display: none; }
+@media (prefers-reduced-motion: reduce) { .cnt { transition: none; } }
+
+.nil { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 0 24px 34px; text-align: center; }
+.nil .rib { position: static; display: block; width: 24px; height: 50px; margin: 0 auto 22px; overflow: hidden; }
+.nil p { margin: 0 0 6px; font: 400 23px/1.24 var(--gist-font); }
+.nil small { font-size: 16px; line-height: 22px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+
+/* the question before removing */
+.ask { position: absolute; inset: 0; z-index: 60; display: flex; align-items: flex-end; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgb(10 11 13 / .34); animation: fade .2s; }
+.askb { width: 100%; padding: 18px 16px 14px; border-radius: 18px; background: var(--pn); }
+.askb p { display: flex; flex-direction: column; gap: 3px; margin: 0 2px 16px; font-size: 15px; line-height: 20px; }
+.askb b { font-size: 18px; line-height: 24px; font-weight: 650; }
+.askb div { display: flex; gap: 8px; }
+.ask .pill { flex: 1; height: 44px; padding: 0 8px; background: color-mix(in oklab, var(--fg) 12%, var(--pn)); }
+.ask .pill.dk { background: var(--fg); color: var(--pn); }
+@keyframes fade { from { opacity: 0; } }
+
+/* a saved card opening where it lies */
+.reading { position: absolute; inset: 0; z-index: 9; overflow: hidden; }
+.reading .card { left: 0; top: 0; margin: 0; --t: 1; }
+.reading .card.isopen { cursor: auto; user-select: text; -webkit-user-select: text; }
+.reading .rd, .reading .tags { opacity: var(--t); }
+.wcopy { position: absolute; left: 0; right: 0; top: 0; padding: 10px 20px 0 16px; opacity: calc(1 - var(--t) * 1.6); pointer-events: none; }
+.reading .row { justify-content: center; }
+/* the line about a story that is not on this device, at the foot of the drawer */
+.said { position: absolute; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 3; padding: 12px 16px; border-radius: 14px; background: var(--fg); color: var(--bg); }

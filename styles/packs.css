@@ -1,0 +1,147 @@
+/* Expansion packs (D-055, D-060 to D-064): the pile that stands for a pack, the Packs tab with its
+   ideas, the header of a deep dive and the mark on a card from a pack. Colours come from the tokens. */
+.pi { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+
+/* the pile. --u scales it: 1px as drawn, less on a short screen */
+.ppile { --u: 1px; position: relative; flex: none; }
+.ppile i { position: absolute; display: grid; place-items: center; background: var(--tone); color: var(--k); box-shadow: 0 1px 2px rgb(var(--shadow) / .2), 0 2px 6px rgb(var(--shadow) / .14); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, 1.45, .5, 1); }
+.ppile.big { width: calc(190 * var(--u)); height: calc(246 * var(--u)); }
+.ppile.big i { left: calc(15 * var(--u)); top: calc(12 * var(--u)); width: calc(160 * var(--u)); height: calc(212 * var(--u)); border-radius: calc(16 * var(--u)); }
+.ppile.big .pi { width: calc(66 * var(--u)); height: calc(66 * var(--u)); stroke-width: 1.15; }
+.ppile.big .c0 { transform: rotate(-1.5deg); }
+.ppile.big .c1 { transform: translate(3px, 3px) rotate(2.5deg); }
+.ppile.big .c2 { transform: translate(-1px, 6px) rotate(-3deg); }
+.ppile.big .c3 { transform: translate(4px, 8px) rotate(4.5deg); }
+/* the pack in front fans out */
+.up .ppile.big .c0 { transform: translate(0, -5px) rotate(-10deg) scale(1.04); }
+.up .ppile.big .c1 { transform: translate(1px, 0) rotate(-2.5deg); }
+.up .ppile.big .c2 { transform: translate(2px, 2px) rotate(5deg); }
+.up .ppile.big .c3 { transform: translate(3px, 5px) rotate(12deg); }
+/* outlined: no pack yet */
+.ppile.out { width: 100px; height: 122px; margin: 0 auto 14px; }
+.ppile.out i { left: 12px; top: 8px; width: 75px; height: 99px; border-radius: 9px; background: var(--pn); box-shadow: inset 0 0 0 1.6px color-mix(in oklab, var(--fg) 55%, var(--pn)); }
+.ppile.out .c0 { transform: rotate(-3deg); }
+.ppile.out .c1 { transform: translate(4px, 1px) rotate(4deg); }
+.ppile.out .c2 { transform: translate(8px, 4px) rotate(9deg); }
+
+/* The Packs tab: one page a pack, sideways. The foot lies over the pages. */
+.pg.pg-packs:not([hidden]) { display: flex; padding: 62px 0 0; overflow: hidden; }
+.wide .pg.pg-packs:not([hidden]) { padding: calc(62px + env(safe-area-inset-top, 0px)) 0 0; }
+.pks { flex: 1; min-width: 0; display: flex; overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; padding: 0 calc(50% - 138px) calc(178px + env(safe-area-inset-bottom, 0px)); }
+.pks::-webkit-scrollbar { display: none; }
+.app .pks:focus-visible { outline: 3px solid var(--fg); outline-offset: -3px; }
+.pk { flex: 0 0 276px; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px; overflow: hidden auto; scrollbar-width: none; scroll-snap-align: center; text-align: center; transition: opacity .3s; }
+.pk::-webkit-scrollbar { display: none; }
+.pk:not(.up) { opacity: .55; cursor: pointer; }
+.pk .pt { padding: 0 8px; transition: opacity .2s; }
+.pk:not(.up) .pt { opacity: 0; }
+.pk .pt h3 { margin: 0; font: 400 29px/34px var(--gist-font); }
+.pk .pt p { margin: 0 0 10px; font-size: 16.5px; line-height: 23px; text-wrap: balance; }
+.prg { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 12px; font-size: 14px; line-height: 18px; }
+.prg b { font-weight: 550; font-variant-numeric: tabular-nums; }
+.prg i { width: 104px; height: 4px; border-radius: 2px; background: linear-gradient(var(--fg), var(--fg)) 0 0 / calc(var(--p) * 100%) 100% no-repeat, color-mix(in oklab, var(--fg) 16%, var(--pn)); }
+.prg.none b { color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+/* The pile takes the height a name on two lines leaves, the same on every page, and keeps the room
+   its fanned corner needs when there is little: 203px is the words, 263px the pile with that corner. */
+.pk { container-type: size; }
+.pk .ppile.big { --u: clamp(.45px, (100cqh - 203px) / 263, 1px); margin-top: clamp(0px, 500px - 100cqh, 17 * var(--u)); }
+
+/* what is fixed at the foot */
+.pf { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 26px 16px calc(20px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--pn) 26px); }
+.wide .pf { padding: 26px 24px calc(24px + env(safe-area-inset-bottom, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+.pf[hidden] { display: none; }
+.pf:has(.dots) { padding-top: 0; }
+.pf button { margin: 0; font-family: var(--ui); }
+.pf .pill, .idp .pill { line-height: normal; }
+.pf .pill { height: 52px; border-radius: 26px; background: color-mix(in oklab, var(--fg) 11%, var(--pn)); }
+.pf .pill.dk { background: var(--fg); color: var(--pn); }
+.dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in oklab, var(--fg) 26%, var(--pn)); transition: background .2s, width .25s; }
+.dots i.on { width: 20px; border-radius: 4px; background: var(--fg); }
+.fsw { display: flex; align-items: center; width: 100%; min-height: 48px; margin-bottom: 8px !important; padding: 0 5px 0 6px; border: 0; background: none; color: inherit; font-size: 16px; font-weight: 550; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fsw span { flex: 1; }
+.fsw i { position: relative; flex: none; width: 42px; height: 26px; border-radius: 13px; background: color-mix(in oklab, var(--fg) 30%, var(--pn)); transition: background .18s; }
+.fsw i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--pn); transition: transform .18s; }
+.fsw[aria-checked=true] i { background: var(--fg); }
+.fsw[aria-checked=true] i::after { transform: translateX(16px); }
+.pfr .pill { display: block; width: 100%; padding: 0 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.idr { display: none; align-items: center; gap: 8px; margin: 0; }
+.idf { flex: 1; min-width: 0; height: 52px; padding: 0 20px; border: 1.5px solid color-mix(in oklab, var(--fg) 50%, var(--pn)); border-radius: 26px; background: var(--pn); color: inherit; font: 450 16px/1 var(--ui); }
+.idf::placeholder { color: color-mix(in oklab, var(--fg) 68%, var(--pn)); }
+.pf .idr .pill { flex: none; padding: 0 24px; }
+.pf.onid .idr { display: flex; }
+.pf.onid .fsw, .pf.onid .pfr { display: none; }
+
+/* pack ideas: the last page, or the whole tab while there is no pack */
+.pk.pid { gap: 0; padding: 14px 0; margin-bottom: -56px; cursor: default; }
+.pid.lone { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow: hidden auto; scrollbar-width: none; padding: 16px 16px calc(116px + env(safe-area-inset-bottom, 0px)); }
+.wide .pid.lone { padding-left: 24px; padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+.idp { width: 100%; flex: none; text-align: center; }
+.idp > * { transition: opacity .2s; }
+.pk.pid:not(.up) .idp > :not(.ppile) { opacity: 0; }
+.idp h3 { margin: 0; font: 400 26px/32px var(--gist-font); }
+.idp p { margin: 6px 0 18px; font-size: 16px; line-height: 22px; text-wrap: balance; }
+.idp p[hidden] { display: none; }
+.idone .told { flex-direction: column; gap: 10px; margin: 16px 0 4px; }
+.idone .mark { width: 56px; height: 56px; }
+.idp .idone p { margin: 0; }
+.idone b { display: block; font: 400 20px/26px var(--gist-font); }
+.idp .kept { margin: 14px 0 0; font-size: 13.5px; line-height: 18px; color: color-mix(in oklab, var(--fg) 72%, var(--pn)); }
+.idp .ask-for { margin: 6px 0 18px; }
+.idp .ask-for > p { margin: 0; }
+.idp .ask-for > .kept { margin-top: 10px; }
+.idp .ask-for > .kept[hidden] { display: none; }
+.pk.pid:not(.up) .inf { visibility: hidden; }        /* a page that is not in front holds no tab stop */
+
+/* typing on a phone: the foot rises with the keyboard and the outlined pile makes room */
+.dr.kbd .pf { bottom: var(--kb); padding-bottom: 12px; }
+.dr.kbd .dots { display: none; }
+.dr.kbd .pg.pg-packs:not([hidden]) { padding-bottom: var(--kb); }
+.dr.kbd .pid.lone { padding-bottom: 88px; }
+.dr.kbd .idp .ppile { display: none; }
+
+/* The header during a dive: the pack's icon, its name and a cross (D-061). */
+.nm { min-width: 0; }
+.nm.small { font-size: 15.5px; }
+.dn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: 44px; margin: 0 0 0 -4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: normal; cursor: pointer; animation: slip .3s cubic-bezier(.2, .8, .2, 1); -webkit-tap-highlight-color: transparent; }
+.dn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 24px; }
+.dn > svg:last-child { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+
+/* The end of a dive: the closed pile with its mark. */
+.epile { position: relative; flex: none; }
+.ppile.closed { width: 126px; height: 160px; }
+.ppile.closed i { left: 14px; top: 6px; width: 98px; height: 130px; border-radius: 11px; }
+.ppile.closed .pi { width: 42px; height: 42px; stroke-width: 1.3; }
+.ppile.closed .c0 { transform: rotate(-1deg); }
+.ppile.closed .c1 { transform: translate(2px, 3px) rotate(1.6deg); }
+.ppile.closed .c2 { transform: translate(-1px, 5px) rotate(-2deg); }
+.ppile.closed .c3 { transform: translate(2px, 8px) rotate(3deg); }
+.seal { position: absolute; right: 0; bottom: 8px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--fg); color: var(--bg); box-shadow: 0 0 0 4px var(--bg); transition: transform .42s .5s cubic-bezier(.3, 1.8, .5, 1); }
+.seal svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* until the card over it is gone: fanned, and not yet marked */
+.ending:not(.shut) .ppile.closed .c0 { transform: rotate(-10.8deg); }
+.ending:not(.shut) .ppile.closed .c1 { transform: rotate(-3.6deg); }
+.ending:not(.shut) .ppile.closed .c2 { transform: rotate(6.3deg); }
+.ending:not(.shut) .ppile.closed .c3 { transform: rotate(14.4deg); }
+.ending:not(.shut) .seal { transform: scale(0) rotate(-40deg); transition: none; }
+.ending:not(.shut) .ppile.closed i { transition: none; }
+
+/* A card from a pack in the feed (D-064): one line at its foot, which fades as the card opens. */
+.pkb { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 9px; margin: 0; padding: 0 var(--pad) 17px; font: 550 14px/18px var(--ui); pointer-events: none; transition: opacity .16s; }
+.wide:not(.short) .pkb { padding-bottom: 24px; font-size: 15px; }
+.pkb .pi { width: 20px; height: 20px; }
+.isopen .pkb { opacity: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* and the row under the sources of its read */
+.pkr { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 62px; margin: 30px 0 0; padding: 9px 12px 9px 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, currentColor 13%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pkr span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pkr b { font-size: 15.5px; font-weight: 650; }
+.pkr small { font-size: 14px; }
+.pkr > svg:last-child { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The Packs section of Your feed: the same switch as in the Packs tab (D-063). */
+.pg-feed .mix[hidden] { display: none; }
+.pg-feed .mix ul { margin-top: 4px; }
+.pg-feed .mix .sw button { min-height: 58px; gap: 13px; }
+.mix .sw .pi { width: 25px; height: 25px; }
+.mix .sw small { display: block; font-weight: 450; }

@@ -1,0 +1,21 @@
+/* Colours and faces. Every value comes from the look settled in the design jam (D-031, D-033). */
+:root {
+  --bg: #eceded; --fg: #16181a; --shadow: 20 24 30; --sa: 1;
+  --gist-font: "Young Serif", Georgia, serif;
+  --ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+/* Dark, by the device or by choice (app/appearance.js sets data-look). */
+:root[data-look=dark] { --bg: #131416; --fg: #ececec; --shadow: 0 0 0; --sa: 2.2; }
+
+/* 15 card colours, "Lit and deep" (D-076): each theme's colour, its ink and the colour the light
+   brings out of it. Every pair holds 5.6:1 with the grain and the light on (tests/browser/contrast). */
+.t-history { --c: #ffc24a; --k: #130900; --g: #ffe2ac; } .t-power { --c: #b3142a; --k: #fff; --g: #c3262a; }
+.t-money { --c: #036848; --k: #fff; --g: #1d734f; } .t-science { --c: #1652d8; --k: #fff; --g: #065ce3; }
+.t-space { --c: #171f5c; --k: #fff; --g: #1e3575; } .t-nature { --c: #c0f03e; --k: #070e00; --g: #e8ffb4; }
+.t-places { --c: #34d9c4; --k: #000f0c; --g: #57f3d2; } .t-body { --c: #ff9aac; --k: #1b0207; --g: #ffc2c6; }
+.t-technology { --c: #aee6f2; --k: #000e13; --g: #dafbff; } .t-art { --c: #a30f7a; --k: #fff; --g: #ba2182; }
+.t-words { --c: #053f45; --k: #fff; --g: #1c5457; } .t-stage { --c: #5b27ab; --k: #fff; --g: #7939c2; }
+.t-daily { --c: #ff8a45; --k: #1b0400; --g: #ffb280; } .t-belief { --c: #d3a6f6; --k: #11051b; --g: #ecc1ff; }
+.t-games { --c: #f6f78f; --k: #0d0c00; --g: #feffc1; }
+
+* { box-sizing: border-box; }

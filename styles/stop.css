@@ -1,0 +1,13 @@
+/* The soft stop (D-045), a message over the cards after a while of reading, and the end of the feed
+   (D-066), placed the same way on the empty background under the cards. */
+.stop { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: env(safe-area-inset-top, 0px) 34px env(safe-area-inset-bottom, 0px); background: color-mix(in srgb, var(--bg) 94%, transparent); opacity: 0; outline: none; transition: opacity .5s; }
+.stop[hidden] { display: none; }
+.stop.on { opacity: 1; transition: opacity 1.4s; }
+.stop p, .ending p, .noconn p { max-width: 13.5em; margin: 0; font: 400 23px/1.3 var(--gist-font); text-align: center; text-wrap: balance; }
+.wide .stop p, .wide .ending p { font-size: 30px; }
+.app .stop:focus-visible { outline: none; }
+.ending, .noconn { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: env(safe-area-inset-top, 0px) 34px env(safe-area-inset-bottom, 0px); pointer-events: none; }
+.ending[hidden], .noconn[hidden] { display: none; }
+.ending .acts, .noconn .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ending button, .noconn button { pointer-events: auto; }
+@media (min-width: 701px) { .noconn p { font-size: 30px; } }        /* before the layout has said it is wide */

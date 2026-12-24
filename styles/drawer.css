@@ -1,0 +1,32 @@
+/* The drawer: a sheet on a phone, a side panel on the Mac (D-042). Quiet on purpose, the cards
+   carry the character. */
+.scrim { position: absolute; inset: 0; background: rgb(10 11 13 / .42); opacity: 0; pointer-events: none; transition: opacity .28s; z-index: 6; }
+.wide .scrim { background: rgb(10 11 13 / .22); }
+.dopen .scrim { opacity: 1; pointer-events: auto; }
+.dr { --pn: #fbfbfa; position: absolute; left: 0; right: 0; bottom: 0; top: calc(46px + env(safe-area-inset-top, 0px)); overflow: hidden; background: var(--pn); border-radius: 20px 20px 0 0; transform: translateY(102%); transition: transform .36s cubic-bezier(.2, .82, .2, 1); z-index: 7; }
+:root[data-look=dark] .dr { --pn: #1c1e20; }
+.wide .dr { left: auto; top: 0; width: calc(430px + env(safe-area-inset-right, 0px)); border-radius: 0; transform: translateX(102%); }
+.dopen .dr { transform: none; }
+.noanim .dr, .noanim .scrim { transition: none; }
+.app:not(.dopen) .dr { visibility: hidden; transition: transform .28s cubic-bezier(.4, 0, .8, .4), visibility 0s .28s; }
+
+/* its header lies over the page, which runs the full height, so card shadows are never cut */
+.dh { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 6px 9px 0 16px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wide .dh { height: calc(62px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) calc(14px + env(safe-area-inset-right, 0px)) 0 24px; }
+.grab { position: absolute; left: 50%; top: 7px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: color-mix(in oklab, var(--fg) 24%, var(--pn)); }
+.wide .grab { display: none; }
+.tabs { display: flex; gap: 15px; }          /* three tabs beside the cross: on a phone the labels close up */
+@media (max-width: 370px) { .tabs { gap: 12px; } }
+.tabs button { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: color-mix(in oklab, var(--fg) 62%, var(--pn)); font: 600 17px var(--ui); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tabs [aria-selected=true] { color: var(--fg); }
+.tabs [aria-selected=true]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2.5px; border-radius: 2px; background: currentColor; }
+.tabs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.tabs [aria-selected=true] svg { fill: currentColor; }
+.wide .tabs { gap: 22px; }
+.wide .tabs button { gap: 7px; font-size: 18px; }
+.wide .tabs svg { width: 21px; height: 21px; }
+
+.pg { position: absolute; inset: 0; isolation: isolate; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; padding: 62px 16px calc(28px + env(safe-area-inset-bottom, 0px)); outline: none; }
+.pg::-webkit-scrollbar { display: none; }
+.pg[hidden] { display: none; }
+.wide .pg { padding-top: calc(62px + env(safe-area-inset-top, 0px)); padding-left: 24px; padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
