@@ -3,7 +3,7 @@
 // that is how a device with an old version gets the new one: the new files are all fetched first,
 // then they replace the old ones together. tools/shard stamps too; tools/verify checks.
 /* stamp */
-const VERSION = '4cef9e1b752a';
+const VERSION = '170f62cd2fcd';
 const FILES = [
   'app/app.js',
   'app/appearance.js',
@@ -58,6 +58,8 @@ const FILES = [
   'shards/feed-0.json',
   'shards/feed-1.json',
   'shards/feed-10.json',
+  'shards/feed-11.json',
+  'shards/feed-12.json',
   'shards/feed-2.json',
   'shards/feed-3.json',
   'shards/feed-4.json',
